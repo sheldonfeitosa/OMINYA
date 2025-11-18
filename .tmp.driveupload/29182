@@ -1,0 +1,392 @@
+<?php if (isset($component)) { $__componentOriginal4619374cef299e94fd7263111d0abc69 = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal4619374cef299e94fd7263111d0abc69 = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.app-layout','data' => []] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? (array) $attributes->getIterator() : [])); ?>
+<?php $component->withName('app-layout'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag && $constructor = (new ReflectionClass(Illuminate\View\AnonymousComponent::class))->getConstructor()): ?>
+<?php $attributes = $attributes->except(collect($constructor->getParameters())->map->getName()->all()); ?>
+<?php endif; ?>
+<?php $component->withAttributes([]); ?>
+     <?php $__env->slot('header', null, []); ?> 
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            <?php echo e(__('Home - Colaborador')); ?>
+
+        </h2>
+     <?php $__env->endSlot(); ?>
+
+    <style>
+        /* Paleta de Cores Premium */
+        :root {
+            --color-enfermagem-green: #77BFA3;
+            --color-success-green: #77BFA3;
+            --color-warning-gold: #f0e68c;
+            --color-primary-text: #1f2937;
+            --color-blue: #3b82f6;
+            --color-purple: #8b5cf6;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Container principal para centralizar e dar cor de fundo */
+        .logo-enfermagem-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            margin: 0 auto;
+            background-color: transparent;
+        }
+
+        /* Elemento principal: Simulação da Lâmpada/Taça */
+        .lamp-base {
+            position: relative;
+            width: 80px;
+            height: 100px;
+            background-color: var(--color-enfermagem-green);
+            clip-path: polygon(0 100%, 50% 0%, 100% 100%);
+            transform: translateY(10px);
+        }
+
+        /* Pseudo-elemento para simular a abertura/cálice (parte superior) */
+        .lamp-base::before {
+            content: '';
+            position: absolute;
+            bottom: 95px;
+            left: -25px;
+            width: 130px;
+            height: 20px;
+            border-radius: 50% 50% 0 0;
+            border-top: 5px solid var(--color-enfermagem-green);
+            border-left: 5px solid var(--color-enfermagem-green);
+            border-right: 5px solid var(--color-enfermagem-green);
+            background-color: transparent;
+        }
+
+        /* Pseudo-elemento para simular as alças/curvas laterais */
+        .lamp-base::after {
+            content: '';
+            position: absolute;
+            bottom: 90px;
+            left: -60px;
+            width: 200px; 
+            height: 40px;
+            border: 5px solid transparent;
+            border-top: 5px solid var(--color-enfermagem-green);
+            border-radius: 50%;
+            transform: rotate(0deg); 
+        }
+
+        /* Estilos Premium dos Cards */
+        .module-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            padding: 28px 24px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, currentColor, transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .module-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .card-title {
+            color: var(--color-primary-text);
+            font-size: 1.25em;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .icon-area {
+            width: 90px;
+            height: 90px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 24px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .module-card:hover .icon-area {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* Módulo de Tarefas (Azul) */
+        .icon-tarefas-bg {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0.25) 100%);
+        }
+
+        .icon-tarefas {
+            color: var(--color-blue);
+            font-size: 2.8em;
+        }
+
+        /* Módulo de Integração (Verde) */
+        .icon-integracao-bg {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.15) 0%, rgba(34, 197, 94, 0.25) 100%);
+        }
+
+        .icon-integracao {
+            color: #22c55e;
+            font-size: 2.8em;
+        }
+
+        /* Módulo de Avaliação (Roxo) */
+        .icon-avaliacao-bg {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(139, 92, 246, 0.25) 100%);
+        }
+
+        .icon-avaliacao {
+            color: var(--color-purple);
+            font-size: 2.8em;
+        }
+
+        /* Módulo de Enfermagem (Verde) */
+        .icon-enfermagem-bg {
+            background: linear-gradient(135deg, rgba(119, 191, 163, 0.2) 0%, rgba(119, 191, 163, 0.3) 100%);
+        }
+
+        .icon-enfermagem {
+            color: var(--color-success-green);
+            font-size: 2.8em;
+        }
+
+        /* Módulo de HelpDesk (Dourado) */
+        .icon-helpdesk-bg {
+            background: linear-gradient(135deg, rgba(240, 230, 140, 0.3) 0%, rgba(240, 230, 140, 0.5) 100%);
+        }
+
+        .icon-helpdesk {
+            color: #d4af37;
+            font-size: 2.8em;
+            filter: drop-shadow(0 2px 4px rgba(212, 175, 55, 0.3));
+        }
+
+        /* Estilos Premium da Lista de Recursos */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+
+        .feature-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            color: #4b5563;
+            padding: 8px 0;
+            transition: all 0.2s ease;
+            border-radius: 6px;
+            padding-left: 4px;
+        }
+
+        .feature-item:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+            padding-left: 8px;
+        }
+
+        .check-green {
+            color: var(--color-success-green);
+            font-size: 1.3em;
+            transition: transform 0.2s ease;
+        }
+
+        .feature-item:hover .check-green {
+            transform: scale(1.15);
+        }
+    </style>
+
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <!-- Mensagem de Boas-vindas -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Bem-vindo, <?php echo e(Auth::user()->name); ?>!</h1>
+                <p class="text-gray-600">Selecione um módulo para começar</p>
+            </div>
+
+            <!-- Grid de Módulos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Módulo de Tarefas -->
+                <a href="<?php echo e(route('modulo.tarefas')); ?>" class="group">
+                    <div class="module-card hover:shadow-xl transition-shadow duration-300 border border-gray-200" style="--color-module: var(--color-blue);">
+                        <h3 class="card-title group-hover:text-blue-600 transition-colors">
+                            Módulo de Tarefas
+                        </h3>
+                        
+                        <div class="icon-area icon-tarefas-bg">
+                            <i class="fas fa-tasks icon-tarefas"></i>
+                        </div>
+                        
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                Gestão de Tarefas
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                            <li class="feature-item">
+                                Acompanhamento de Status
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                            <li class="feature-item">
+                                Avaliações de Experiência
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                        </ul>
+                    </div>
+                </a>
+
+                <!-- Módulo de Integração -->
+                <a href="<?php echo e(route('integracao-colaborador.index')); ?>" class="group">
+                    <div class="module-card hover:shadow-xl transition-shadow duration-300 border border-gray-200" style="--color-module: #22c55e;">
+                        <h3 class="card-title group-hover:text-green-600 transition-colors">
+                            Módulo de Integração
+                        </h3>
+                        
+                        <div class="icon-area icon-integracao-bg">
+                            <i class="fas fa-clipboard-check icon-integracao"></i>
+                        </div>
+                        
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                Checklist de Integração
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                            <li class="feature-item">
+                                Acompanhamento de Etapas
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                            <li class="feature-item">
+                                Assinatura Eletrônica
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                        </ul>
+                    </div>
+                </a>
+
+                <!-- Módulo de Avaliação de Treinamento -->
+                <a href="<?php echo e(route('avaliacao-treinamento.index')); ?>" class="group">
+                    <div class="module-card hover:shadow-xl transition-shadow duration-300 border border-gray-200" style="--color-module: var(--color-purple);">
+                        <h3 class="card-title group-hover:text-purple-600 transition-colors">
+                            Módulo de Avaliação
+                        </h3>
+                        
+                        <div class="icon-area icon-avaliacao-bg">
+                            <i class="fas fa-star icon-avaliacao"></i>
+                        </div>
+                        
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                Avaliação de Treinamentos
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                            <li class="feature-item">
+                                Feedback para Gestores
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                            <li class="feature-item">
+                                Histórico de Avaliações
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                        </ul>
+                    </div>
+                </a>
+
+                <!-- Módulo Booker -->
+                <a href="<?php echo e(route('modulo.booker')); ?>" class="group">
+                    <div class="module-card hover:shadow-xl transition-shadow duration-300 border border-gray-200" style="--color-module: var(--color-enfermagem-green);">
+                        <h3 class="card-title group-hover:text-green-600 transition-colors">
+                            Módulo de Enfermagem
+                        </h3>
+                        
+                        <div class="icon-area icon-enfermagem-bg logo-enfermagem-container" style="min-height: 90px;">
+                            <div class="lamp-base"></div>
+                        </div>
+                        
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                Gestão de Pacientes
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                            <li class="feature-item">
+                                Prontuários Eletrônicos
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                            <li class="feature-item">
+                                Escala Plantões
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                        </ul>
+                    </div>
+                </a>
+
+                <!-- Módulo HelpDesk -->
+                <a href="<?php echo e(route('modulo.helpdesk')); ?>" class="group">
+                    <div class="module-card hover:shadow-xl transition-shadow duration-300 border border-gray-200" style="--color-module: #d4af37;">
+                        <h3 class="card-title group-hover:text-yellow-600 transition-colors">
+                            Módulo HelpDesk
+                        </h3>
+                        
+                        <div class="icon-area icon-helpdesk-bg">
+                            <i class="fas fa-headset icon-helpdesk"></i>
+                        </div>
+                        
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                Suporte Técnico
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                            <li class="feature-item">
+                                Chamados e Tickets
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                            <li class="feature-item">
+                                Base do Conhecimento
+                                <i class="fas fa-check-circle check-green"></i>
+                            </li>
+                        </ul>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+ <?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal4619374cef299e94fd7263111d0abc69)): ?>
+<?php $attributes = $__attributesOriginal4619374cef299e94fd7263111d0abc69; ?>
+<?php unset($__attributesOriginal4619374cef299e94fd7263111d0abc69); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal4619374cef299e94fd7263111d0abc69)): ?>
+<?php $component = $__componentOriginal4619374cef299e94fd7263111d0abc69; ?>
+<?php unset($__componentOriginal4619374cef299e94fd7263111d0abc69); ?>
+<?php endif; ?>
+
+<?php /**PATH C:\Users\sheld\jornada do colaborador\resources\views/home-colaborador.blade.php ENDPATH**/ ?>
